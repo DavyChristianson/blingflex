@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLINGFLEX | Premium Cold-Milled Seed Meal</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #0a0a0a; color: #fff; }
+
+        nav { background: #000; padding: 20px 40px; border-bottom: 3px solid #ffd700; position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.8rem; font-weight: 900; letter-spacing: 2px; }
+        .logo .gold { color: #ffd700; }
+        nav ul { display: flex; list-style: none; gap: 30px; }
+        nav a { color: #fff; text-decoration: none; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; }
+        nav a:hover { color: #ffd700; }
+
+        .hero { background: linear-gradient(135deg, #000 0%, #1a1a1a 100%); padding: 100px 40px; text-align: center; border-bottom: 5px solid #ffd700; }
+        .hero h1 { font-size: 4rem; font-weight: 900; margin-bottom: 15px; color: #ffd700; }
+        .hero .white { color: white; }
+        .hero .subtext { font-size: 1.5rem; font-weight: 700; margin-bottom: 15px; }
+        .hero .description { font-size: 1rem; color: #ccc; margin-bottom: 30px; max-width: 700px; margin-left: auto; margin-right: auto; }
+        .cta-button { background: #ffd700; color: #000; padding: 16px 50px; border: none; border-radius: 2px; font-weight: 900; font-size: 1rem; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; display: inline-block; margin: 10px; }
+        .cta-button:hover { background: #fff; transform: scale(1.05); }
+        .hero-badges { margin-top: 20px; font-size: 0.9rem; color: #ccc; }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+
+        .girl-section { text-align: center; padding: 40px 20px; background: #0a0a0a; }
+        .girl-section img { max-width: 600px; width: 100%; height: auto; border-radius: 8px; }
+
+        .products-section { background: #0a0a0a; padding: 60px 20px; }
+        .products-section h2 { font-size: 2.5rem; margin-bottom: 50px; text-align: center; font-weight: 900; text-transform: uppercase; }
+
+        .product-container { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; background: white; padding: 30px; border-radius: 8px; margin-bottom: 40px; color: #000; }
+
+        .product-image-section { display: flex; flex-direction: column; gap: 15px; }
+        .main-image { width: 100%; height: 500px; background: #f9f9f9; border: 1px solid #e0e0e0; border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .main-image img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+        .image-gallery { display: flex; gap: 10px; }
+        .image-gallery img { width: 70px; height: 70px; border: 2px solid #ddd; border-radius: 4px; cursor: pointer; object-fit: cover; }
+        .image-gallery img:hover, .image-gallery img.active { border-color: #ffd700; box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3); }
+
+        .product-details { display: flex; flex-direction: column; gap: 20px; }
+        .product-title { font-size: 1.5rem; font-weight: 700; line-height: 1.4; }
+        .product-title .edition { color: #ffd700; font-weight: 900; }
+
+        .rating { display: flex; align-items: center; gap: 10px; font-size: 0.95rem; }
+        .stars { color: #ffa500; font-size: 1.1rem; }
+
+        .price-section { padding: 15px 0; border-top: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; }
+        .price-row { display: flex; align-items: baseline; gap: 15px; margin-bottom: 8px; }
+        .current-price { font-size: 2rem; font-weight: 900; }
+        .original-price { font-size: 1.3rem; color: #666; text-decoration: line-through; }
+        .discount-badge { background: #cc0000; color: white; padding: 4px 10px; border-radius: 4px; font-weight: 700; font-size: 0.85rem; }
+
+        .subscribe-offer { background: rgba(0, 150, 0, 0.1); padding: 12px; border-radius: 4px; border: 1px solid #00cc00; font-size: 0.9rem; }
+
+        .benefits { display: flex; flex-direction: column; gap: 10px; }
+        .benefit-item { display: flex; align-items: flex-start; gap: 10px; font-size: 0.95rem; }
+        .benefit-icon { color: #00aa00; font-weight: 900; }
+
+        .buttons-section { display: flex; flex-direction: column; gap: 12px; }
+        .add-to-cart-btn { background: #ffd700; border: none; padding: 12px 20px; font-size: 1.1rem; font-weight: 700; border-radius: 25px; cursor: pointer; color: #000; text-transform: uppercase; letter-spacing: 1px; }
+        .add-to-cart-btn:hover { background: #ffed4e; box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4); }
+
+        .subscribe-btn { background: white; border: 2px solid #ffd700; padding: 10px 20px; font-size: 0.95rem; font-weight: 700; border-radius: 4px; cursor: pointer; color: #000; }
+        .subscribe-btn:hover { background: #fff8dc; }
+
+        .delivery-info { background: #f5f5f5; padding: 15px; border-radius: 4px; font-size: 0.9rem; line-height: 1.6; color: #333; }
+
+        footer { background: #000; padding: 60px 20px 30px; border-top: 3px solid #ffd700; }
+        .footer-content { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; max-width: 1200px; margin: 0 auto; margin-bottom: 40px; }
+        .footer-col h4 { font-weight: 900; margin-bottom: 15px; color: #ffd700; text-transform: uppercase; letter-spacing: 1px; }
+        .footer-col p, .footer-col a { font-size: 0.9rem; line-height: 1.8; color: rgba(255,255,255,0.7); text-decoration: none; display: block; margin-bottom: 8px; }
+        .footer-col a:hover { color: #ffd700; }
+        .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; font-size: 0.85rem; color: rgba(255,255,255,0.6); }
+
+        /* CAROUSEL */
+        .reviews-carousel-section { background: #0a0a0a; padding: 60px 20px; margin-bottom: 40px; }
+        .reviews-carousel-section h2 { font-size: 2.5rem; margin-bottom: 50px; text-align: center; font-weight: 900; text-transform: uppercase; color: #fff; }
+
+        .carousel-container { position: relative; max-width: 1200px; margin: 0 auto; }
+        .carousel-wrapper { overflow: hidden; border-radius: 8px; }
+        .carousel { display: flex; gap: 20px; transition: transform 0.5s ease-in-out; }
+
+        .review-card { flex: 0 0 calc(33.333% - 14px); background: #1a1a1a; padding: 30px; border-radius: 8px; border-left: 4px solid #ffd700; min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; }
+        .review-card .stars { color: #ffa500; font-size: 1.2rem; margin-bottom: 15px; }
+        .review-card .text { font-size: 0.95rem; line-height: 1.6; color: #ccc; margin-bottom: 20px; font-style: italic; }
+        .review-card .author { font-weight: 700; color: #fff; font-size: 0.9rem; }
+        .review-card .location { font-size: 0.85rem; color: #888; }
+
+        .carousel-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: #ffd700; color: #000; border: none; width: 50px; height: 50px; border-radius: 50%; font-size: 1.5rem; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s; z-index: 10; }
+        .carousel-arrow:hover { background: #fff; transform: translateY(-50%) scale(1.1); }
+        .carousel-arrow.left { left: -30px; }
+        .carousel-arrow.right { right: -30px; }
+
+        @media (max-width: 768px) {
+            .product-container { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.5rem; }
+            nav ul { gap: 15px; }
+            .review-card { flex: 0 0 100%; }
+            .carousel-arrow.left { left: 10px; }
+            .carousel-arrow.right { right: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">BLING<span class="gold">FLEX</span></div>
+        <ul>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero">
+        <h1>BLING<span class="white">FLEX</span></h1>
+        <div class="subtext">5 Seeds. 8g Protein. Zero Grit. Zero Excuses.</div>
+        <div class="description">The only cold-milled seed meal that doesn't taste like cardboard.<br><strong style="color: #ffd700;">✓ Smooth mouthfeel • ✓ Trusted by 10K+ athletes • ✓ Ships today</strong></div>
+        <a href="#products" class="cta-button">Get 20% Off Your First Order</a>
+        <div class="hero-badges">⭐ 4.8/5 (2,500+ reviews) | 🚚 FREE shipping over $50 | 🛡️ 30-day money-back guarantee</div>
+    </div>
+
+    <div class="girl-section">
+        <img src="/_blob/6e8d86f495ad65fe59ec7d54b3bf5f91" alt="BLINGFLEX Athlete">
+    </div>
+
+    <div class="products-section" id="products">
+        <div class="container">
+            <h2>Choose Your Edition</h2>
+
+            <!-- SLIM BODY EDITION -->
+            <div class="product-container">
+                <div class="product-image-section">
+                    <div class="main-image">
+                        <img id="slim-main" src="/_blob/4ebb951b3651e98d049a57f21f05c6b4" alt="BLINGFLEX Slim Body">
+                    </div>
+                    <div class="image-gallery">
+                        <img class="active" src="/_blob/4ebb951b3651e98d049a57f21f05c6b4" alt="Front" onclick="document.getElementById('slim-main').src='/_blob/4ebb951b3651e98d049a57f21f05c6b4'; updateGallery(this)">
+                        <img src="/_blob/c705c707f3bf18edd2359271d59b867b" alt="Nutrition" onclick="document.getElementById('slim-main').src='/_blob/c705c707f3bf18edd2359271d59b867b'; updateGallery(this)">
+                        <img src="/_blob/0c5e6d7bbc6a5d8e7c383c3e398b9b2f" alt="Lifestyle" onclick="document.getElementById('slim-main').src='/_blob/0c5e6d7bbc6a5d8e7c383c3e398b9b2f'; updateGallery(this)">
+                        <img src="/_blob/e83b779b33d18159d534b912a266d72f" alt="Scoop" onclick="document.getElementById('slim-main').src='/_blob/e83b779b33d18159d534b912a266d72f'; updateGallery(this)">
+                    </div>
+                </div>
+                <div class="product-details">
+                    <div class="product-title">BLINGFLEX <span class="edition">SLIM BODY EDITION</span></div>
+                    <div class="rating"><span class="stars">★★★★★</span> <span style="color: #0066c0;">4.8 (2,500+ reviews)</span></div>
+                    <div class="price-section">
+                        <div class="price-row"><span class="current-price">$29.99</span> <span class="original-price">$34.99</span> <span class="discount-badge">SAVE 14%</span></div>
+                        <div style="color: #666; font-size: 0.9rem;">OR subscribe & save 20% — $23.99/month</div>
+                    </div>
+                    <div class="subscribe-offer"><strong>✓ Subscribe & Save 20%</strong><br>Lock in price. FREE shipping. Cancel anytime.</div>
+                    <div class="benefits">
+                        <div class="benefit-item"><span class="benefit-icon">✓</span> <strong>Smooth, Not Gritty</strong> — Mixes in 30 seconds</div>
+                        <div class="benefit-item"><span class="benefit-icon">✓</span> <strong>8g Plant-Based Protein</strong> per serving</div>
+                        <div class="benefit-item"><span class="benefit-icon">✓</span> <strong>100% Organic</strong> • Cold-Milled • Non-GMO</div>
+                    </div>
+                    <div class="buttons-section">
+                        <button class="add-to-cart-btn" onclick="alert('Added to cart!')">Add to Cart</button>
+                        <button class="subscribe-btn" onclick="alert('Subscribed!')">Subscribe & Save 20%</button>
+                    </div>
+                    <div class="delivery-info">🚚 FREE shipping over $50<br>🛡️ 30-day money-back guarantee<br>⚡ Ships today</div>
+                </div>
+            </div>
+
+            <!-- BODYBUILDER EDITION -->
+            <div class="product-container">
+                <div class="product-image-section">
+                    <div class="main-image">
+                        <img id="bb-main" src="/_blob/9c99163a3e27824c093024c5b4bb4f38" alt="BLINGFLEX Bodybuilder">
+                    </div>
+                    <div class="image-gallery">
+                        <img class="active" src="/_blob/9c99163a3e27824c093024c5b4bb4f38" alt="Front" onclick="document.getElementById('bb-main').src='/_blob/9c99163a3e27824c093024c5b4bb4f38'; updateGallery(this)">
+                        <img src="/_blob/bb8397430a3d63219821db351403c31c" alt="Nutrition" onclick="document.getElementById('bb-main').src='/_blob/bb8397430a3d63219821db351403c31c'; updateGallery(this)">
+                        <img src="/_blob/0c5e6d7bbc6a5d8e7c383c3e398b9b2f" alt="Lifestyle" onclick="document.getElementById('bb-main').src='/_blob/0c5e6d7bbc6a5d8e7c383c3e398b9b2f'; updateGallery(this)">
+                        <img src="/_blob/e83b779b33d18159d534b912a266d72f" alt="Scoop" onclick="document.getElementById('bb-main').src='/_blob/e83b779b33d18159d534b912a266d72f'; updateGallery(this)">
+                    </div>
+                </div>
+                <div class="product-details">
+                    <div class="product-title">BLINGFLEX <span class="edition">BODYBUILDER EDITION</span></div>
+                    <div class="rating"><span class="stars">★★★★★</span> <span style="color: #0066c0;">4.9 (2,500+ reviews)</span></div>
+                    <div class="price-section">
+                        <div class="price-row"><span class="current-price">$45.99</span> <span class="original-price">$54.99</span> <span class="discount-badge">SAVE 16%</span></div>
+                        <div style="color: #666; font-size: 0.9rem;">OR subscribe & save 25% — $34.49/month</div>
+                    </div>
+                    <div class="subscribe-offer"><strong>✓ Subscribe & Save 25%</strong><br>Lock in price. FREE shipping. Cancel anytime.</div>
+                    <div class="benefits">
+                        <div class="benefit-item"><span class="benefit-icon">✓</span> <strong>Smooth, Not Gritty</strong> — Premium texture</div>
+                        <div class="benefit-item"><span class="benefit-icon">✓</span> <strong>8g Plant-Based Protein</strong> for muscle recovery</div>
+                        <div class="benefit-item"><span class="benefit-icon">✓</span> <strong>Enhanced Zinc & Magnesium</strong> for performance</div>
+                    </div>
+                    <div class="buttons-section">
+                        <button class="add-to-cart-btn" onclick="alert('Added to cart!')">Add to Cart</button>
+                        <button class="subscribe-btn" onclick="alert('Subscribed!')">Subscribe & Save 25%</button>
+                    </div>
+                    <div class="delivery-info">🚚 FREE shipping over $50<br>🛡️ 30-day money-back guarantee<br>⚡ Ships today</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CAROUSEL REVIEWS -->
+    <div class="reviews-carousel-section">
+        <div class="container">
+            <h2>What Athletes Are Saying</h2>
+            <div class="carousel-container">
+                <button class="carousel-arrow left" onclick="scrollCarousel(-1)">❮</button>
+                <div class="carousel-wrapper">
+                    <div class="carousel" id="carousel">
+                        <!-- Weight Loss Goals -->
+                        <div class="review-card">
+                            <div>
+                                <div class="stars">★★★★★</div>
+                                <p class="text">"I've lost 12 lbs in 6 weeks using BLINGFLEX in my morning shakes. It's smooth, tastes amazing, and keeps me full all day. This is my secret weapon for hitting my weight loss goals!"</p>
+                            </div>
+                            <div>
+                                <div class="author">Jessica M.</div>
+                                <div class="location">Personal Trainer, Miami</div>
+                            </div>
+                        </div>
+
+                        <!-- Smoothie -->
+                        <div class="review-card">
+                            <div>
+                                <div class="stars">★★★★★</div>
+                                <p class="text">"Finally found a seed meal that doesn't grit between my teeth. I throw 2 tbsp into my protein smoothie every morning and it blends perfectly. No clumps, just smooth gains."</p>
+                            </div>
+                            <div>
+                                <div class="author">Alex T.</div>
+                                <div class="location">Fitness Influencer, LA</div>
+                            </div>
+                        </div>
+
+                        <!-- Yogurt -->
+                        <div class="review-card">
+                            <div>
+                                <div class="stars">★★★★★</div>
+                                <p class="text">"I mix BLINGFLEX into my Greek yogurt bowls and my clients go crazy for them. It adds 8g of protein, tastes clean, and costs way less than buying pre-made açai bowls. Total game-changer."</p>
+                            </div>
+                            <div>
+                                <div class="author">Marcus D.</div>
+                                <div class="location">Gym Owner, NYC</div>
+                            </div>
+                        </div>
+
+                        <!-- Discounts -->
+                        <div class="review-card">
+                            <div>
+                                <div class="stars">★★★★★</div>
+                                <p class="text">"Love the Subscribe & Save discount. I'm getting premium organic seeds for $23.99/month instead of $29.99. At that price, I'm getting better nutrition than my gym protein powder for less money!"</p>
+                            </div>
+                            <div>
+                                <div class="author">Sarah K.</div>
+                                <div class="location">CrossFit Athlete, Austin</div>
+                            </div>
+                        </div>
+
+                        <!-- Energy -->
+                        <div class="review-card">
+                            <div>
+                                <div class="stars">★★★★★</div>
+                                <p class="text">"Week 1 I had more energy. Week 4 I could see my abs better. The smooth texture means I actually enjoy drinking it, which means I actually stay consistent. That's the real magic here."</p>
+                            </div>
+                            <div>
+                                <div class="author">Tyler R.</div>
+                                <div class="location">Bodybuilder, Chicago</div>
+                            </div>
+                        </div>
+
+                        <!-- Recovery -->
+                        <div class="review-card">
+                            <div>
+                                <div class="stars">★★★★★</div>
+                                <p class="text">"As someone who does heavy training 5 days a week, recovery is everything. BLINGFLEX with the enhanced zinc & magnesium has noticeably improved my muscle recovery time. Highly recommend."</p>
+                            </div>
+                            <div>
+                                <div class="author">Coach James L.</div>
+                                <div class="location">Strength Coach, Denver</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-arrow right" onclick="scrollCarousel(1)">❯</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- REVIEWS SECTION -->
+    <div style="background: #1a1a1a; padding: 60px 20px; margin-bottom: 40px;">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 50px; text-align: center; font-weight: 900; text-transform: uppercase; color: #fff;">Leave a Review</h2>
+
+            <div style="max-width: 600px; margin: 0 auto; background: #0a0a0a; padding: 40px; border-radius: 8px; border: 2px solid #ffd700;">
+                <div id="reviewForm">
+                    <div style="margin-bottom: 30px;">
+                        <label style="display: block; margin-bottom: 15px; font-size: 1.1rem; font-weight: 700;">How satisfied are you with BLINGFLEX?</label>
+                        <div style="display: flex; gap: 15px; justify-content: center; font-size: 2.5rem;">
+                            <span onclick="setRating(1)" style="cursor: pointer; color: #666; transition: all 0.3s;" id="star1">★</span>
+                            <span onclick="setRating(2)" style="cursor: pointer; color: #666; transition: all 0.3s;" id="star2">★</span>
+                            <span onclick="setRating(3)" style="cursor: pointer; color: #666; transition: all 0.3s;" id="star3">★</span>
+                            <span onclick="setRating(4)" style="cursor: pointer; color: #666; transition: all 0.3s;" id="star4">★</span>
+                            <span onclick="setRating(5)" style="cursor: pointer; color: #666; transition: all 0.3s;" id="star5">★</span>
+                        </div>
+                        <div id="ratingDisplay" style="text-align: center; margin-top: 15px; font-size: 0.9rem; color: #ccc; min-height: 20px;"></div>
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 10px; font-weight: 700;">Your Name</label>
+                        <input type="text" id="reviewName" placeholder="Enter your name" style="width: 100%; padding: 12px; background: #1a1a1a; border: 1px solid #ffd700; border-radius: 4px; color: #fff; font-size: 1rem;">
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 10px; font-weight: 700;">Your Review</label>
+                        <textarea id="reviewText" placeholder="Tell us what you think..." style="width: 100%; padding: 12px; background: #1a1a1a; border: 1px solid #ffd700; border-radius: 4px; color: #fff; font-size: 1rem; min-height: 100px; resize: vertical;"></textarea>
+                    </div>
+
+                    <button onclick="submitReview()" style="width: 100%; background: #ffd700; color: #000; padding: 14px; border: none; font-weight: 900; border-radius: 4px; cursor: pointer; text-transform: uppercase; font-size: 1rem;">Submit Review</button>
+                </div>
+
+                <div id="lowRatingMessage" style="display: none; text-align: center;">
+                    <div style="font-size: 1.3rem; margin-bottom: 20px; color: #ffd700;">We're Sorry To Hear That</div>
+                    <p style="font-size: 0.95rem; line-height: 1.6; color: #ccc; margin-bottom: 20px;">We're sorry you're not completely satisfied with BLINGFLEX. We take your feedback seriously and one of our team members will reach out to you shortly to make this right.</p>
+                    <button onclick="resetReview()" style="background: #ffd700; color: #000; padding: 12px 30px; border: none; font-weight: 900; border-radius: 4px; cursor: pointer; text-transform: uppercase;">Try Again</button>
+                </div>
+
+                <div id="successMessage" style="display: none; text-align: center;">
+                    <div style="font-size: 1.3rem; margin-bottom: 15px; color: #00ff00;">✓ Thank You!</div>
+                    <p style="font-size: 0.95rem; line-height: 1.6; color: #ccc; margin-bottom: 25px;">We appreciate your review! Your feedback helps us keep BLINGFLEX awesome.</p>
+                    <button onclick="submitAnotherReview()" style="background: #ffd700; color: #000; padding: 12px 30px; border: none; font-weight: 900; border-radius: 4px; cursor: pointer; text-transform: uppercase;">Submit Another Review</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>BLINGFLEX</h4>
+                <p>✓ 100% Organic Certified</p>
+                <p>✓ Cold-Milled (No Heat)</p>
+                <p>✓ Non-GMO Verified</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="#products">Slim Body Edition</a>
+                <a href="#products">Bodybuilder Edition</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="mailto:hello@blingflex.com">hello@blingflex.com</a>
+                <p style="margin-top: 10px;"><strong>🛡️ 30-Day Guarantee:</strong> Love it or your money back.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 BLINGFLEX. Cold-Milled Seed Nutrition for Serious Athletes.</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentRating = 0;
+        let carouselPosition = 0;
+        let carouselAutoScroll;
+
+        function updateGallery(img) {
+            const gallery = img.parentElement;
+            gallery.querySelectorAll('img').forEach(el => el.classList.remove('active'));
+            img.classList.add('active');
+        }
+
+        function scrollCarousel(direction) {
+            clearInterval(carouselAutoScroll);
+            const carousel = document.getElementById('carousel');
+            const cardWidth = carousel.children[0].offsetWidth + 20;
+            carouselPosition += direction * cardWidth;
+
+            const maxScroll = -(carousel.children.length - 3) * cardWidth;
+            if (carouselPosition > 0) carouselPosition = maxScroll;
+            if (carouselPosition < maxScroll) carouselPosition = 0;
+
+            carousel.style.transform = `translateX(${carouselPosition}px)`;
+            startAutoScroll();
+        }
+
+        function startAutoScroll() {
+            carouselAutoScroll = setInterval(() => {
+                scrollCarousel(1);
+            }, 3000);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            startAutoScroll();
+        });
+
+        function setRating(stars) {
+            currentRating = stars;
+            for (let i = 1; i <= 5; i++) {
+                const star = document.getElementById('star' + i);
+                if (i <= stars) {
+                    star.style.color = '#ffd700';
+                } else {
+                    star.style.color = '#666';
+                }
+            }
+            document.getElementById('ratingDisplay').textContent = stars + ' out of 5 stars';
+        }
+
+        function submitReview() {
+            if (currentRating === 0) {
+                alert('Please select a rating first');
+                return;
+            }
+
+            const name = document.getElementById('reviewName').value.trim();
+            const review = document.getElementById('reviewText').value.trim();
+
+            if (!name || !review) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            if (currentRating < 4) {
+                // Low rating - show apology message
+                document.getElementById('reviewForm').style.display = 'none';
+                document.getElementById('lowRatingMessage').style.display = 'block';
+            } else {
+                // High rating - show success message
+                document.getElementById('reviewForm').style.display = 'none';
+                document.getElementById('successMessage').style.display = 'block';
+            }
+        }
+
+        function resetReview() {
+            currentRating = 0;
+            document.getElementById('reviewName').value = '';
+            document.getElementById('reviewText').value = '';
+            document.getElementById('ratingDisplay').textContent = '';
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById('star' + i).style.color = '#666';
+            }
+            document.getElementById('lowRatingMessage').style.display = 'none';
+            document.getElementById('reviewForm').style.display = 'block';
+        }
+
+        function submitAnotherReview() {
+            currentRating = 0;
+            document.getElementById('reviewName').value = '';
+            document.getElementById('reviewText').value = '';
+            document.getElementById('ratingDisplay').textContent = '';
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById('star' + i).style.color = '#666';
+            }
+            document.getElementById('successMessage').style.display = 'none';
+            document.getElementById('reviewForm').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
