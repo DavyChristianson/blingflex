@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-12-16T09:05:53.977061",
+  "scrapers": {
+    "Transparent Labs": {
+      "status": "success",
+      "products_found": 1,
+      "products_updated": 0,
+      "products_failed": 1
+    },
+    "Orgain": {
+      "status": "success",
+      "products_found": 1,
+      "products_updated": 0,
+      "products_failed": 1
+    }
+  }
+}
