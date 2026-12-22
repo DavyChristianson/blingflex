@@ -709,7 +709,7 @@ initializeDatabase().then(() => {
   // Initialize scheduler for periodic price updates
   initializeScheduler();
 
-  app.listen(PORT, () => {
+  app.listen(PORT, '0.0.0.0', () => {
     console.log(`✅ BLINGFLEX server running on port ${PORT}`);
     console.log(`✨ AI Features: Running in Smart Mock Mode (No API Key Required)`);
     console.log(`🤖 Price Scraper: Initialized and scheduled for daily runs`);
