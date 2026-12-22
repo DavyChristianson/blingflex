@@ -201,6 +201,14 @@
         </div>
     </div>
 
+    <!-- ALL PRODUCTS SECTION -->
+    <div class="products-section">
+        <h2>All Products</h2>
+        <div id="products-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1400px; margin: 0 auto;">
+            <!-- Products loaded dynamically -->
+        </div>
+    </div>
+
     <!-- CAROUSEL REVIEWS -->
     <div class="reviews-carousel-section">
         <div class="container">
@@ -454,6 +462,40 @@
             document.getElementById('successMessage').style.display = 'none';
             document.getElementById('reviewForm').style.display = 'block';
         }
+
+        // Load all products
+        async function loadProducts() {
+            try {
+                const response = await fetch('/api/products');
+                const products = await response.json();
+                const grid = document.getElementById('products-grid');
+                grid.innerHTML = '';
+
+                products.forEach(product => {
+                    const card = document.createElement('div');
+                    card.style.cssText = 'background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.3s;';
+                    card.innerHTML = `
+                        <div style="height: 200px; background: #f0f0f0; border-radius: 4px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; color: #999;">
+                            ${product.image_url ? `<img src="${product.image_url}" style="max-width: 100%; max-height: 100%; object-fit: contain;">` : '📦'}
+                        </div>
+                        <h3 style="margin: 10px 0; font-size: 1.1rem; color: #000;">${product.name}</h3>
+                        <p style="color: #666; font-size: 0.9rem; margin: 10px 0; line-height: 1.4;">${product.description.substring(0, 100)}...</p>
+                        <div style="display: flex; gap: 10px; margin: 15px 0; align-items: center;">
+                            <span style="font-size: 1.5rem; font-weight: bold; color: #ffd700;">$${product.price_regular}</span>
+                            ${product.price_subscription ? `<span style="font-size: 0.9rem; color: #00cc00;">💚 $${product.price_subscription}/mo</span>` : ''}
+                        </div>
+                        <div style="color: #ffa500; font-size: 0.9rem; margin: 10px 0;">⭐ ${product.rating_avg}/5 (${product.rating_count} reviews)</div>
+                        <button style="width: 100%; padding: 10px; background: #ffd700; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; color: #000;">Add to Cart</button>
+                    `;
+                    grid.appendChild(card);
+                });
+            } catch (error) {
+                console.error('Error loading products:', error);
+            }
+        }
+
+        // Load products on page load
+        window.addEventListener('DOMContentLoaded', loadProducts);
     </script>
 </body>
 </html>
