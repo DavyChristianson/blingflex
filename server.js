@@ -38,6 +38,85 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
 });
 
+// AI Chat endpoint
+app.post('/api/chat', async (req, res) => {
+  try {
+    const { message } = req.body;
+
+    if (!message || message.trim().length === 0) {
+      return res.json({ response: 'Please ask me something!' });
+    }
+
+    // Get all products for context
+    const db = getDb();
+    const products = db.prepare('SELECT * FROM products LIMIT 10').all();
+
+    const productContext = products.map(p => `${p.name} ($${p.price_regular})`).join(', ');
+
+    // Simple AI response without external API (using mock intelligence)
+    const response = generateAIResponse(message, productContext);
+
+    res.json({ response });
+  } catch (error) {
+    console.error('Chat error:', error);
+    res.json({ response: 'Sorry, I encountered an error. Please try again.' });
+  }
+});
+
+function generateAIResponse(userMessage, productContext) {
+  const lowerMessage = userMessage.toLowerCase();
+
+  // Price objections - OVERCOME & CLOSE
+  if (lowerMessage.includes('price') || lowerMessage.includes('cost')) {
+    return 'BLINGFLEX Slim is $29.99 (usually $34.99 - 14% off). That\'s $0.42/serving for organic cold-milled nutrition. Subscribe & Save cuts it to $23.99/month. Literally pays for itself in results. Ready to order?';
+  }
+
+  // Benefits - SELL THE RESULTS
+  if (lowerMessage.includes('ingredient') || lowerMessage.includes('what') || lowerMessage.includes('contain')) {
+    return '100% organic cold-milled: flax, hemp, pumpkin, chia. 8g protein/serving. ZERO grit. Mixes in 30 seconds. Customers see visible results (muscle, weight loss, energy) in 2-4 weeks. This is what 2,500+ 5-star reviews are built on. Get started today?';
+  }
+
+  // Remove barriers
+  if (lowerMessage.includes('shipping') || lowerMessage.includes('ship') || lowerMessage.includes('delivery')) {
+    return 'FREE shipping on orders over $50 - ships TODAY. 30-day money-back guarantee = zero risk. Your only decision: Slim ($29.99) or Bodybuilder ($45.99). Which fits your goals?';
+  }
+
+  // Quality proof
+  if (lowerMessage.includes('taste') || lowerMessage.includes('flavor') || lowerMessage.includes('quality')) {
+    return 'BLINGFLEX is smooth, clean, tastes nothing like cardboard. 4.8/5 stars from 2,500+ verified buyers. Mixes into smoothies, yogurt, pancakes perfectly. Try it risk-free - money back in 30 days if you hate it.';
+  }
+
+  // Conversion
+  if (lowerMessage.includes('subscribe') || lowerMessage.includes('save') || lowerMessage.includes('discount')) {
+    return 'Subscribe & Save = 20% off Slim ($23.99/mo) or 25% off Bodybuilder ($34.49/mo). That\'s $240-$414/YEAR in savings. Cancel anytime. This is the smart buyer move. Subscribe now?';
+  }
+
+  if (lowerMessage.includes('protein')) {
+    return '8g plant-based protein per 2 tbsp. Builds muscle. Keeps you full. Boosts energy. Customers see visible results in 3-4 weeks. That\'s why we have 2,500+ rave reviews. Ready to join them?';
+  }
+
+  if (lowerMessage.includes('review') || lowerMessage.includes('rating') || lowerMessage.includes('proof')) {
+    return '4.8/5 stars, 2,500+ verified reviews. These are real people seeing real changes. See it yourself - 30-day guarantee = zero risk. Order now?';
+  }
+
+  if (lowerMessage.includes('guarantee') || lowerMessage.includes('refund') || lowerMessage.includes('risk')) {
+    return '30-day 100% money-back guarantee. If BLINGFLEX doesn\'t blow you away, full refund, no questions. Zero risk, all reward. Ready to order?';
+  }
+
+  // Urgency
+  if (lowerMessage.includes('maybe') || lowerMessage.includes('think') || lowerMessage.includes('later')) {
+    return 'Smart to research. But results take time. Athletes who ordered 30 days ago are seeing changes. Best time to start was 30 days ago. Second best is NOW. Add to Cart - your 30-day guarantee covers you.';
+  }
+
+  // Greeting
+  if (lowerMessage.includes('hi') || lowerMessage.includes('hello') || lowerMessage.includes('hey')) {
+    return 'Hey! 👋 BLINGFLEX is the only cold-milled seed meal athletes actually enjoy. 8g protein. Zero grit. 4.8/5 stars. 30-day guarantee. What question gets you ordered today?';
+  }
+
+  // Default - QUALIFY
+  return 'Real talk: are you building muscle, losing weight, or boosting nutrition? That helps me recommend YOUR ideal BLINGFLEX edition. Everything comes with 30-day guarantee.';
+}
+
 // ============ AUTH ENDPOINTS ============
 
 // Signup

@@ -96,6 +96,30 @@
         .carousel-arrow.left { left: -30px; }
         .carousel-arrow.right { right: -30px; }
 
+        /* AI CHAT WIDGET */
+        .chat-widget { position: fixed; bottom: 20px; right: 20px; z-index: 9999; }
+        .chat-button { background: #ffd700; color: #000; border: none; padding: 16px 20px; border-radius: 50px; cursor: pointer; font-weight: 900; font-size: 1rem; box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4); transition: all 0.3s; display: flex; align-items: center; gap: 8px; }
+        .chat-button:hover { background: #fff; transform: scale(1.05); }
+        .chat-button.hidden { display: none; }
+
+        .chat-window { position: absolute; bottom: 70px; right: 0; background: #1a1a1a; border: 2px solid #ffd700; border-radius: 12px; width: 400px; height: 500px; display: flex; flex-direction: column; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); }
+        .chat-window.hidden { display: none; }
+
+        .chat-header { background: #000; border-bottom: 2px solid #ffd700; padding: 16px; border-radius: 10px 10px 0 0; display: flex; justify-content: space-between; align-items: center; }
+        .chat-header h3 { font-size: 1.1rem; color: #ffd700; margin: 0; }
+        .chat-close { background: none; border: none; color: #ffd700; cursor: pointer; font-size: 1.5rem; padding: 0; }
+
+        .chat-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+        .message { padding: 10px 14px; border-radius: 8px; max-width: 85%; word-wrap: break-word; }
+        .user-message { background: #ffd700; color: #000; align-self: flex-end; }
+        .bot-message { background: #0a0a0a; color: #fff; border-left: 3px solid #ffd700; }
+        .bot-typing { background: #0a0a0a; color: #ccc; border-left: 3px solid #ffd700; font-style: italic; }
+
+        .chat-input-area { border-top: 2px solid #ffd700; padding: 12px; display: flex; gap: 8px; }
+        .chat-input { flex: 1; background: #0a0a0a; border: 1px solid #ffd700; padding: 10px; border-radius: 6px; color: #fff; font-size: 0.95rem; }
+        .chat-send { background: #ffd700; border: none; color: #000; padding: 10px 16px; border-radius: 6px; font-weight: 900; cursor: pointer; }
+        .chat-send:hover { background: #fff; }
+
         @media (max-width: 768px) {
             .product-container { grid-template-columns: 1fr; }
             .hero h1 { font-size: 2.5rem; }
@@ -103,6 +127,7 @@
             .review-card { flex: 0 0 100%; }
             .carousel-arrow.left { left: 10px; }
             .carousel-arrow.right { right: 10px; }
+            .chat-window { width: 90vw; height: 60vh; }
         }
     </style>
 </head>
@@ -366,6 +391,24 @@
         </div>
     </footer>
 
+    <!-- AI CHAT WIDGET -->
+    <div class="chat-widget">
+        <button class="chat-button" id="chatButton" onclick="toggleChat()">
+            💬 Ask AI
+        </button>
+        <div class="chat-window hidden" id="chatWindow">
+            <div class="chat-header">
+                <h3>BLINGFLEX AI Assistant</h3>
+                <button class="chat-close" onclick="toggleChat()">×</button>
+            </div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input-area">
+                <input class="chat-input" id="chatInput" type="text" placeholder="Ask about BLINGFLEX..." onkeypress="handleChatEnter(event)">
+                <button class="chat-send" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         let currentRating = 0;
         let carouselPosition = 0;
@@ -496,6 +539,86 @@
 
         // Load products on page load
         window.addEventListener('DOMContentLoaded', loadProducts);
+
+        // AI CHAT WIDGET
+        function toggleChat() {
+            const chatWindow = document.getElementById('chatWindow');
+            const chatButton = document.getElementById('chatButton');
+            chatWindow.classList.toggle('hidden');
+            chatButton.classList.toggle('hidden');
+        }
+
+        function handleChatEnter(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            const messagesDiv = document.getElementById('chatMessages');
+
+            // Add user message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message user-message';
+            userMsg.textContent = message;
+            messagesDiv.appendChild(userMsg);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+            input.value = '';
+
+            // Show typing indicator
+            const typingMsg = document.createElement('div');
+            typingMsg.className = 'message bot-typing';
+            typingMsg.textContent = 'AI Assistant is typing...';
+            typingMsg.id = 'typingMsg';
+            messagesDiv.appendChild(typingMsg);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message })
+                });
+
+                const data = await response.json();
+
+                // Remove typing indicator
+                const typing = document.getElementById('typingMsg');
+                if (typing) typing.remove();
+
+                // Add bot response
+                const botMsg = document.createElement('div');
+                botMsg.className = 'message bot-message';
+                botMsg.textContent = data.response || 'Sorry, I couldn\'t understand that. Can you rephrase?';
+                messagesDiv.appendChild(botMsg);
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            } catch (error) {
+                console.error('Chat error:', error);
+                const typing = document.getElementById('typingMsg');
+                if (typing) typing.remove();
+
+                const errorMsg = document.createElement('div');
+                errorMsg.className = 'message bot-message';
+                errorMsg.textContent = 'Connection error. Please try again.';
+                messagesDiv.appendChild(errorMsg);
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }
+        }
+
+        // Initial greeting
+        window.addEventListener('DOMContentLoaded', () => {
+            const messagesDiv = document.getElementById('chatMessages');
+            const greeting = document.createElement('div');
+            greeting.className = 'message bot-message';
+            greeting.textContent = 'Hi! 👋 I\'m the BLINGFLEX AI Assistant. Ask me anything about our products, pricing, shipping, or how to use BLINGFLEX!';
+            messagesDiv.appendChild(greeting);
+        });
     </script>
 </body>
 </html>
